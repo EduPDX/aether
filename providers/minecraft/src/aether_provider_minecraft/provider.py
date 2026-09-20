@@ -150,15 +150,28 @@ class MinecraftProvider:
     def config_warnings(self, root: Path, values: dict) -> list:
         return config_warnings(root, values)
 
-    def live_status(self, host: str, port: int) -> dict | None:
-        """Status ao vivo via Server List Ping: jogadores online, MOTD, latência.
+    def live_status(self, host: str, port: int, root_dir: str | Path | None = None) -> dict | None:
+        """Status ao vivo: jogadores online, MOTD, latência.
+
+        Contagem, MOTD e latência vêm do Server List Ping. Os NOMES, quando o
+        RCON está ligado, vêm do comando ``list`` — a lista completa, não a
+        amostra parcial do SLP (que em servidor modded quase sempre vem vazia).
+        Sem ``root_dir`` ou com RCON indisponível, fica só a amostra do SLP.
 
         Capability opcional consumida pelo Core (status público e painel). É
         bloqueante (socket) — o Core chama fora do event loop.
         """
+        from aether_provider_minecraft.server.rcon import online_player_names
         from aether_provider_minecraft.server.status import query_status
 
-        return query_status(host, port)
+        status = query_status(host, port)
+        if status is None or root_dir is None:
+            return status
+        names = online_player_names(Path(root_dir), host)
+        if names is not None:
+            status["names"] = names
+            status["names_complete"] = True
+        return status
 
     def map_plan(self, ctx: LaunchContext) -> MapPlan | None:
         """Sidecar de mapa-mundi (BlueMap) — capability opcional `SupportsMap`.

@@ -73,7 +73,7 @@ async def online_players(
         return {"players": None}
     provider = request.app.state.providers.get(instance.provider_id)
     port = game_port(provider, instance)
-    players = await run_in_threadpool(live_players, provider, port)
+    players = await run_in_threadpool(live_players, provider, port, instance.root_dir)
     return {"players": players}
 
 

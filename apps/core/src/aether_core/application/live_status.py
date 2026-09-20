@@ -9,6 +9,7 @@ provider — nenhum protocolo específico.
 
 from __future__ import annotations
 
+import inspect
 import time
 from pathlib import Path
 
@@ -44,9 +45,13 @@ def game_port(provider, instance) -> int | None:
     return tcp[0].get("host_port")
 
 
-def live_players(provider, port: int | None) -> dict | None:
+def live_players(provider, port: int | None, root_dir: str | None = None) -> dict | None:
     """Jogadores online via ``live_status`` do provider. Bloqueante (socket) —
-    chame com ``run_in_threadpool``. Devolve ``{online, max}`` ou ``None``."""
+    chame com ``run_in_threadpool``. Devolve ``{online, max}`` ou ``None``.
+
+    ``root_dir`` deixa o provider ler credenciais locais (ex.: RCON no
+    ``server.properties``) para a lista COMPLETA de nomes. Passado só quando o
+    ``live_status`` do provider o aceita, para não quebrar providers antigos."""
     if port is None:
         return None
     live = getattr(provider, "live_status", None)
@@ -58,7 +63,10 @@ def live_players(provider, port: int | None) -> dict | None:
         result = cached[0]
     else:
         try:
-            result = live("127.0.0.1", int(port))
+            if root_dir is not None and len(inspect.signature(live).parameters) >= 3:
+                result = live("127.0.0.1", int(port), root_dir)
+            else:
+                result = live("127.0.0.1", int(port))
         except Exception:  # noqa: BLE001 - falha de consulta vira "sem dados"
             result = None
         _CACHE[port] = (result, now + _TTL)

@@ -50,7 +50,7 @@ async def public_status(instance_id: str, request: Request) -> dict:
     port = game_port(provider, instance)
     players = None
     if getattr(state, "value", str(state)) == "running":
-        players = await run_in_threadpool(live_players, provider, port)
+        players = await run_in_threadpool(live_players, provider, port, instance.root_dir)
     return {
         "name": instance.name,
         "state": state,
