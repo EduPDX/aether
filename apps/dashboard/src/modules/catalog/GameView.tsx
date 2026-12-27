@@ -26,7 +26,7 @@ function Requisitos({ titulo, req }: { titulo: string; req: RequisitosDeHardware
 
   return (
     <div className="min-w-0 flex-1">
-      <div className="mb-1.5 text-[11px] font-semibold tracking-wide text-muted uppercase">
+      <div className="mb-1.5 text-xs font-semibold tracking-wide text-muted uppercase">
         {titulo}
       </div>
       <dl className="space-y-1">
@@ -107,13 +107,13 @@ export function GameView({
         {/* Crédito da imagem: a licença de algumas artes (CC BY) exige atribuição
             onde a imagem aparece — omitir é violar a licença, não descuido de UI. */}
         {jogo.atribuicao_da_imagem && (
-          <p className="text-[11px] text-muted">{jogo.atribuicao_da_imagem}</p>
+          <p className="text-xs text-muted">{jogo.atribuicao_da_imagem}</p>
         )}
 
         {(jogo.descricao || jogo.genero.length > 0) && (
           <Panel title="Sobre" icon={<Info size={15} />}>
             {jogo.descricao && <p className="text-[13px] leading-relaxed">{jogo.descricao}</p>}
-            <div className="mt-3 flex flex-wrap gap-4 text-[12px] text-muted">
+            <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted">
               {jogo.desenvolvedora && <span>Desenvolvedora: {jogo.desenvolvedora}</span>}
               {jogo.publicadora && <span>Publicadora: {jogo.publicadora}</span>}
               {jogo.plataformas_do_cliente.length > 0 && (
@@ -151,7 +151,7 @@ export function GameView({
                   <span className="w-24 shrink-0 text-sm font-semibold text-accent">
                     {faixa.ram}
                   </span>
-                  <span className="min-w-0 flex-1 text-[12px] text-muted">{faixa.observacao}</span>
+                  <span className="min-w-0 flex-1 text-xs text-muted">{faixa.observacao}</span>
                 </div>
               ))}
             </div>
@@ -174,7 +174,7 @@ export function GameView({
                   <code className="w-28 shrink-0 text-[13px]">
                     {porta.numero}/{porta.protocolo}
                   </code>
-                  <span className="min-w-0 flex-1 text-[12px] text-muted">{porta.descricao}</span>
+                  <span className="min-w-0 flex-1 text-xs text-muted">{porta.descricao}</span>
                   {!porta.obrigatoria && <Badge tone="neutral">opcional</Badge>}
                 </div>
               ))}
@@ -226,7 +226,7 @@ export function GameView({
                   href={link.url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-[12px] hover:border-accent/60"
+                  className="flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-xs hover:border-accent/60"
                 >
                   {link.titulo} <ExternalLink size={11} />
                 </a>

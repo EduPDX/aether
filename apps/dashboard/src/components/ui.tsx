@@ -24,6 +24,28 @@ export function Button({
   );
 }
 
+/** Botão só de ícone. O `title` vira também o nome lido por leitor de tela. */
+export function IconButton({
+  title,
+  tone = "default",
+  className,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { title: string; tone?: "default" | "danger" }) {
+  return (
+    <button
+      type="button"
+      title={title}
+      aria-label={title}
+      className={clsx(
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md p-1.5 text-muted transition-colors hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-50",
+        tone === "danger" ? "hover:text-danger" : "hover:text-text",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 // ComponentProps em vez de InputHTMLAttributes: no React 19 o `ref` é uma prop
 // comum de componentes de função, mas só ComponentProps a inclui no tipo.
 export function Input({ className, ...props }: ComponentProps<"input">) {
@@ -63,7 +85,7 @@ export function Badge({
     <span
       title={title}
       className={clsx(
-        "inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap",
+        "inline-flex items-center rounded px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap",
         tone === "neutral" && "bg-surface-3 text-muted",
         tone === "green" && "bg-accent/15 text-accent",
         tone === "orange" && "bg-warn/15 text-warn",
@@ -195,13 +217,13 @@ export function Panel({
   return (
     <section className={clsx("rounded-xl border border-border bg-surface", className)}>
       {(title || aside) && (
-        <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 pt-4 pb-3">
           <div className="min-w-0">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
               {icon}
               {title}
             </h3>
-            {hint && <p className="mt-0.5 text-[11px] text-muted">{hint}</p>}
+            {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
           </div>
           {aside}
         </div>
@@ -229,7 +251,7 @@ export function StatTile({
     <div className="rounded-xl border border-border bg-surface p-4">
       <div className="flex items-center gap-2 text-muted">
         {icon}
-        <span className="text-[11px] font-semibold tracking-wider uppercase">{label}</span>
+        <span className="text-xs font-semibold tracking-wider uppercase">{label}</span>
       </div>
       <div
         className={clsx(
@@ -242,7 +264,7 @@ export function StatTile({
       >
         {value}
       </div>
-      {sub && <div className="text-[11px] text-muted">{sub}</div>}
+      {sub && <div className="text-xs text-muted">{sub}</div>}
     </div>
   );
 }

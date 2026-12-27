@@ -97,7 +97,7 @@ export function VersionView({ instance }: { instance: Instance }) {
               )}
             </div>
             {rodando && (
-              <div className="mt-1 text-[11px] text-warn">
+              <div className="mt-1 text-xs text-warn">
                 {progresso || "instalando…"} — acompanhe o progresso na aba Console.
               </div>
             )}
@@ -172,7 +172,7 @@ export function VersionView({ instance }: { instance: Instance }) {
       )}
 
       {precisa > 0 && (
-        <p className="text-[12px] leading-relaxed text-muted">
+        <p className="text-xs leading-relaxed text-muted">
           Espaço em disco:{" "}
           <b className={livre < precisa ? "text-danger" : "text-text"}>{gb(livre)} livres</b> — esta
           instalação precisa de {gb(precisa)}. O instalador baixa os arquivos numa pasta de trabalho

@@ -254,7 +254,7 @@ export function BackupsView({ instance }: { instance: Instance }) {
                       </Badge>
                       <span className="text-xs text-muted">{quando(b.created_at)}</span>
                     </div>
-                    <div className="truncate text-[11px] text-muted">
+                    <div className="truncate text-xs text-muted">
                       {formatBytes(b.size_bytes)} · {b.file_name}
                       {b.note && ` · ${b.note}`}
                     </div>
@@ -313,7 +313,7 @@ export function BackupsView({ instance }: { instance: Instance }) {
           <div className="grid gap-4 sm:grid-cols-2 text-xs">
             <div>
               <div className="mb-1.5 font-semibold">Incluído</div>
-              <ul className="space-y-0.5 font-mono text-[11px] text-muted">
+              <ul className="space-y-0.5 font-mono text-xs text-muted">
                 {spec.include.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
@@ -321,7 +321,7 @@ export function BackupsView({ instance }: { instance: Instance }) {
             </div>
             <div>
               <div className="mb-1.5 font-semibold">Excluído</div>
-              <ul className="space-y-0.5 font-mono text-[11px] text-muted">
+              <ul className="space-y-0.5 font-mono text-xs text-muted">
                 {spec.exclude.map((p) => (
                   <li key={p}>{p}</li>
                 ))}

@@ -16,7 +16,7 @@ function Row({ item, action }: { item: ContentItem; action?: React.ReactNode }) 
       )}
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-medium">{m.display_name}</div>
-        <div className="truncate text-[11px] text-muted">
+        <div className="truncate text-xs text-muted">
           {m.version && `v${m.version} · `}
           {item.file}
         </div>

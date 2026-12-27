@@ -93,7 +93,7 @@ export function ModCard({
             {m.description}
           </p>
         )}
-        <div className="mt-1 text-[11px] text-muted/70">
+        <div className="mt-1 text-xs text-muted">
           {m.authors && <span>{m.authors} · </span>}
           {formatBytes(item.size_bytes)}
         </div>

@@ -84,7 +84,7 @@ export function PortsView({ instance }: { instance: Instance }) {
               className="flex flex-wrap items-end gap-2 rounded-lg border border-border bg-surface-2 p-2"
             >
               <div>
-                <label className="mb-1 block text-[11px] text-muted">Porta no host</label>
+                <label className="mb-1 block text-xs text-muted">Porta no host</label>
                 <Input
                   className="w-28"
                   type="number"
@@ -93,7 +93,7 @@ export function PortsView({ instance }: { instance: Instance }) {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] text-muted">No container</label>
+                <label className="mb-1 block text-xs text-muted">No container</label>
                 <Input
                   className="w-28"
                   type="number"
@@ -108,7 +108,7 @@ export function PortsView({ instance }: { instance: Instance }) {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] text-muted">Protocolo</label>
+                <label className="mb-1 block text-xs text-muted">Protocolo</label>
                 <Select
                   className="w-24"
                   value={linha.protocol}
@@ -120,7 +120,7 @@ export function PortsView({ instance }: { instance: Instance }) {
                 </Select>
               </div>
               <div className="min-w-40 flex-1">
-                <label className="mb-1 block text-[11px] text-muted">
+                <label className="mb-1 block text-xs text-muted">
                   {linha.from_provider ? "Exigida pelo jogo" : "Para que serve"}
                 </label>
                 <Input
@@ -180,7 +180,7 @@ export function PortsView({ instance }: { instance: Instance }) {
         </div>
       </Panel>
 
-      <p className="text-[12px] leading-relaxed text-muted">
+      <p className="text-xs leading-relaxed text-muted">
         Abrir a porta no painel publica o container na máquina do Aether. Se o servidor fica atrás
         de um roteador ou firewall, a mesma porta ainda precisa ser liberada lá.
       </p>

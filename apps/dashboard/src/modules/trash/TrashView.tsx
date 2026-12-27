@@ -127,7 +127,7 @@ export function TrashView({ instance }: { instance: Instance }) {
                     <span className="truncate text-sm">{item.name}</span>
                     {item.is_dir && <Badge tone="neutral">pasta</Badge>}
                   </div>
-                  <div className="truncate text-[11px] text-muted">
+                  <div className="truncate text-xs text-muted">
                     <code>{pastaDe(item.original_path)}</code> ·{" "}
                     {formatBytes(item.size_bytes)} · {quando(item.trashed_at)}
                   </div>

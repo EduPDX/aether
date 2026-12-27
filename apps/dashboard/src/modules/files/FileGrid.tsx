@@ -79,10 +79,10 @@ export function FileGrid({
 
             <FileIcon name={entry.name} isDir={entry.is_dir} size={t.icon} />
 
-            <span className="line-clamp-2 w-full text-[11px] leading-tight break-words">
+            <span className="line-clamp-2 w-full text-xs leading-tight break-words">
               {entry.name}
             </span>
-            <span className="text-[10px] text-muted">
+            <span className="text-xs text-muted">
               {entry.is_dir ? "Pasta" : formatBytes(entry.size)}
             </span>
           </button>

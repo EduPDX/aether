@@ -6,6 +6,7 @@ import {
   Layers,
   LayoutDashboard,
   LogOut,
+  Menu,
   Plus,
   Server,
   Settings,
@@ -15,7 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Spinner } from "./components/ui";
+import { IconButton, Spinner } from "./components/ui";
 import { api } from "./lib/api";
 import { applyTheme, currentTheme } from "./lib/themes";
 import { useAuth } from "./modules/auth/AuthGate";
@@ -87,7 +88,7 @@ function NavItem({
 /** Título de seção da barra lateral. */
 function NavSection({ children }: { children: ReactNode }) {
   return (
-    <div className="px-3 pt-4 pb-1.5 text-[11px] font-semibold tracking-widest text-muted/70 uppercase">
+    <div className="px-3 pt-4 pb-1.5 text-xs font-semibold tracking-widest text-muted uppercase">
       {children}
     </div>
   );
@@ -100,6 +101,8 @@ export default function App() {
   const instancesQuery = useQuery({ queryKey: ["instances"], queryFn: api.instances });
   const [view, setView] = useState<View | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
+  // Só no celular: aberto o tempo todo, o menu comia um terço da tela.
+  const [menuOpen, setMenuOpen] = useState(false);
   // O jogo escolhido no catálogo entra direto no assistente.
   const [providerParaCriar, setProviderParaCriar] = useState<string | null>(null);
 
@@ -112,6 +115,7 @@ export default function App() {
 
   useEffect(() => {
     if (!view) setView({ kind: "overview" });
+    setMenuOpen(false); // escolheu a tela, o menu sai da frente
   }, [view]);
 
   useEffect(() => {
@@ -136,16 +140,23 @@ export default function App() {
   return (
     <div className="flex h-full flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="flex max-h-[35vh] w-full shrink-0 flex-col border-r border-border bg-surface md:max-h-none md:w-68">
-        <div className="flex items-center gap-2 px-4 py-4">
+      <aside className="flex max-h-[80vh] w-full shrink-0 flex-col border-b border-border bg-surface md:max-h-none md:w-68 md:border-r md:border-b-0">
+        <div className="flex items-center gap-2 px-4 py-2.5 md:py-4">
           <Boxes size={20} className="text-accent" />
           <span className="text-base font-bold tracking-wide">Aether</span>
-          <span className="ml-auto rounded bg-surface-3 px-1.5 py-0.5 text-[10px] text-muted">
-            v0.1
-          </span>
+          <IconButton
+            title={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+            className="ml-auto md:hidden"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <Menu size={20} />
+          </IconButton>
         </div>
 
-        <nav className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+        <nav
+          className={`min-h-0 flex-1 overflow-y-auto px-2 pb-2 md:block ${menuOpen ? "" : "hidden"}`}
+        >
           <NavSection>Painel</NavSection>
           <NavItem
             icon={<LayoutDashboard size={17} />}
@@ -180,7 +191,10 @@ export default function App() {
             >
               <button
                 title="Remover instância"
-                className="hidden shrink-0 cursor-pointer text-muted hover:text-danger group-hover:block"
+                aria-label={`Remover ${inst.name}`}
+                // Opacidade, e não display: escondido por display o botão some do
+                // teclado, e no toque (sem hover) ninguém conseguia remover.
+                className="shrink-0 cursor-pointer rounded p-1 text-muted opacity-0 group-hover:opacity-100 hover:text-danger focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                 onClick={async (e) => {
                   e.stopPropagation();
                   // O texto muda com o dono dos arquivos: servidor que o painel
@@ -271,15 +285,17 @@ export default function App() {
           />
         </nav>
 
-        <div className="flex items-center gap-2 border-t border-border p-3">
+        <div
+          className={`items-center gap-2 border-t border-border p-3 md:flex ${menuOpen ? "flex" : "hidden"}`}
+        >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-dim text-xs font-bold text-black">
             {(user?.label ?? user?.username ?? "?").charAt(0).toUpperCase()}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-xs font-medium">{user?.label ?? user?.username}</span>
-            <span className="block text-[10px] text-muted">{user?.role}</span>
+            <span className="block text-xs text-muted">{user?.role}</span>
           </span>
-          <button title="Sair" className="cursor-pointer text-muted hover:text-danger" onClick={logout}>
+          <button title="Sair" aria-label="Sair" className="cursor-pointer rounded p-1 text-muted hover:text-danger" onClick={logout}>
             <LogOut size={17} />
           </button>
         </div>
@@ -307,7 +323,10 @@ export default function App() {
             </div>
           )}
           {view?.kind === "overview" && !instancesQuery.isLoading && !instancesQuery.isError && (
-            <OverviewView instances={instances} />
+            <OverviewView
+              instances={instances}
+              onOpen={(id) => setView({ kind: "instance", id })}
+            />
           )}
           {!["overview", "catalog", "game", "settings", "profile", "users", "audit", "images"].includes(
             view?.kind ?? "",

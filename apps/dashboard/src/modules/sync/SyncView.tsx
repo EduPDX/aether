@@ -167,11 +167,11 @@ export function SyncView({ instance, onInvite }: { instance: Instance; onInvite?
             </div>
             <p className="mt-2 text-xs text-muted">{ruleSummary(p.rules)}</p>
             {p.rules.exclude.length > 0 && (
-              <p className="text-[11px] text-muted/70">Exclui: {p.rules.exclude.join(", ")}</p>
+              <p className="text-xs text-muted">Exclui: {p.rules.exclude.join(", ")}</p>
             )}
             {p.published_at && (
               <div className="mt-2 rounded-md border border-border bg-surface-2 p-2">
-                <div className="text-[11px] text-muted">
+                <div className="text-xs text-muted">
                   Código do perfil — cole no launcher (clique para selecionar):
                 </div>
                 <input
@@ -256,7 +256,7 @@ function CreateProfileDialog({
               Espelhar servidor
             </Button>
           </div>
-          <p className="mt-1 text-[11px] text-muted/80">
+          <p className="mt-1 text-xs text-muted">
             O perfil de cliente entrega os mods de <code>aether-client/mods</code> na pasta{" "}
             <code>mods</code> do jogador — é o que o launcher deve usar.
           </p>
@@ -300,7 +300,7 @@ function RulesEditor({
     <>
       <div>
         <label className="mb-1 block text-xs text-muted">
-          Regras <span className="text-muted/70">(origem no servidor → destino no cliente)</span>
+          Regras <span className="text-muted">(origem no servidor → destino no cliente)</span>
         </label>
         <div className="space-y-1.5">
           {rules.rules.map((rule, i) => (

@@ -93,7 +93,7 @@ function Campo({
       <span className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted">
         {icone}
         {rotulo}
-        {hint && <span className="font-normal text-muted/70">· {hint}</span>}
+        {hint && <span className="font-normal text-muted">· {hint}</span>}
       </span>
       {children}
     </label>
@@ -245,7 +245,7 @@ function AuthForm({
                 </button>
               </span>
               {curta && (
-                <span className="mt-1 block text-[11px] text-warn">
+                <span className="mt-1 block text-xs text-warn">
                   Faltam {8 - password.length} caractere(s).
                 </span>
               )}
@@ -262,7 +262,7 @@ function AuthForm({
                   autoComplete="new-password"
                 />
                 {diferem && (
-                  <span className="mt-1 block text-[11px] text-danger">
+                  <span className="mt-1 block text-xs text-danger">
                     As senhas não conferem.
                   </span>
                 )}

@@ -79,7 +79,7 @@ function EscolhaGrafico({
         {ativo && <Check size={13} className="text-accent" />}
       </div>
       <div className="mt-2">{children}</div>
-      <p className="mt-2 text-[11px] text-muted">{hint}</p>
+      <p className="mt-2 text-xs text-muted">{hint}</p>
     </button>
   );
 }
@@ -110,7 +110,7 @@ export function SettingsView({ initialSection = "tema" }: { initialSection?: Sec
       <nav className="w-52 shrink-0 overflow-y-auto border-r border-border p-3">
         {grupos.map((grupo) => (
           <div key={grupo} className="mb-3">
-            <div className="px-2 pb-1 text-[10px] font-semibold tracking-wider text-muted uppercase">
+            <div className="px-2 pb-1 text-xs font-semibold tracking-wider text-muted uppercase">
               {grupo}
             </div>
             {SECOES.filter((s) => s.grupo === grupo).map((s) => (
@@ -248,7 +248,7 @@ export function SettingsView({ initialSection = "tema" }: { initialSection?: Sec
                           />
                         ))}
                       </div>
-                      <p className="mt-2.5 text-[11px] text-muted">{p.hint}</p>
+                      <p className="mt-2.5 text-xs text-muted">{p.hint}</p>
                     </button>
                   );
                 })}

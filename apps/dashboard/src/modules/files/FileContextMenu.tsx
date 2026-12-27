@@ -101,7 +101,7 @@ export function FileContextMenu({
         className="fixed z-50 min-w-52 overflow-hidden rounded-lg border border-border bg-surface py-1 shadow-2xl"
         style={{ left: pos.x, top: pos.y }}
       >
-        <div className="truncate border-b border-border px-3 py-1.5 text-[11px] text-muted">
+        <div className="truncate border-b border-border px-3 py-1.5 text-xs text-muted">
           {entry.name}
         </div>
         {itens.map((item) => (

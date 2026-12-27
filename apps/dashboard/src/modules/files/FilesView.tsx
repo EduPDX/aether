@@ -18,7 +18,7 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDialog } from "../../components/Dialog";
 import { UploadButton } from "../../components/UploadButton";
-import { Button, Segmented, Select, Spinner } from "../../components/ui";
+import { IconButton, Button, Segmented, Select, Spinner } from "../../components/ui";
 import type { FileEntry, Instance } from "../../lib/api";
 import { api, formatBytes } from "../../lib/api";
 import { languageFor } from "../../lib/monaco";
@@ -223,13 +223,12 @@ export function FilesView({ instance }: { instance: Instance }) {
       {/* Barra de caminho e ações */}
       <div className="flex flex-wrap items-center gap-1 border-b border-border px-3 py-2 text-xs">
         {path && (
-          <button
+          <IconButton
             title="Subir um nível"
-            className="cursor-pointer rounded p-1 text-muted hover:bg-surface-2 hover:text-text"
             onClick={() => setPath(crumbs.slice(0, -1).join("/"))}
           >
             <CornerLeftUp size={14} />
-          </button>
+          </IconButton>
         )}
         <button
           className="cursor-pointer rounded px-1.5 py-0.5 font-medium text-muted hover:bg-surface-2 hover:text-text"
@@ -239,7 +238,7 @@ export function FilesView({ instance }: { instance: Instance }) {
         </button>
         {crumbs.map((c, i) => (
           <span key={i} className="flex items-center">
-            <ChevronRight size={11} className="text-muted/60" />
+            <ChevronRight size={11} className="text-muted" />
             <button
               className="cursor-pointer rounded px-1.5 py-0.5 text-muted hover:bg-surface-2 hover:text-text"
               onClick={() => setPath(crumbs.slice(0, i + 1).join("/"))}
@@ -274,9 +273,8 @@ export function FilesView({ instance }: { instance: Instance }) {
             <Segmented value={view} onChange={changeView} options={VIEW_OPTIONS} />
           )}
           <UploadButton instanceId={instance.id} path={path} label="Enviar" />
-          <button
+          <IconButton
             title="Novo arquivo"
-            className="cursor-pointer rounded p-1.5 text-muted hover:bg-surface-2 hover:text-text"
             onClick={async () => {
               const name = await dialog.promptText({
                 title: "Novo arquivo",
@@ -291,10 +289,9 @@ export function FilesView({ instance }: { instance: Instance }) {
             }}
           >
             <FilePlus size={15} />
-          </button>
-          <button
+          </IconButton>
+          <IconButton
             title="Nova pasta"
-            className="cursor-pointer rounded p-1.5 text-muted hover:bg-surface-2 hover:text-text"
             onClick={async () => {
               const name = await dialog.promptText({
                 title: "Nova pasta",
@@ -305,14 +302,13 @@ export function FilesView({ instance }: { instance: Instance }) {
             }}
           >
             <FolderPlus size={15} />
-          </button>
-          <button
+          </IconButton>
+          <IconButton
             title="Baixar esta pasta (.zip)"
-            className="cursor-pointer rounded p-1.5 text-muted hover:bg-surface-2 hover:text-text"
             onClick={() => download(path)}
           >
             <Download size={15} />
-          </button>
+          </IconButton>
         </span>
       </div>
 
@@ -448,28 +444,26 @@ export function FilesView({ instance }: { instance: Instance }) {
                       )}
                       <td className="px-2 py-1.5" onClick={(e) => e.stopPropagation()}>
                         <span className="flex justify-end gap-1 opacity-0 group-hover:opacity-100">
-                          <button
+                          <IconButton
                             title={entry.is_dir ? "Baixar pasta (.zip)" : "Baixar"}
-                            className="cursor-pointer text-muted hover:text-text"
                             onClick={() => download(rel)}
                             disabled={busy === rel}
                           >
                             <Download size={13} />
-                          </button>
-                          <button
+                          </IconButton>
+                          <IconButton
                             title="Renomear"
-                            className="cursor-pointer text-muted hover:text-text"
                             onClick={() => renameEntry(entry)}
                           >
                             <Pencil size={13} />
-                          </button>
-                          <button
+                          </IconButton>
+                          <IconButton
                             title="Mover para a lixeira"
-                            className="cursor-pointer text-muted hover:text-danger"
+                            tone="danger"
                             onClick={() => trashEntry(entry)}
                           >
                             <Trash2 size={13} />
-                          </button>
+                          </IconButton>
                         </span>
                       </td>
                     </tr>
@@ -483,7 +477,7 @@ export function FilesView({ instance }: { instance: Instance }) {
             )}
           </div>
 
-          <div className="border-t border-border px-3 py-1 text-[11px] text-muted">
+          <div className="border-t border-border px-3 py-1 text-xs text-muted">
             {rows.filter((r) => r.is_dir).length} pasta(s) · {rows.filter((r) => !r.is_dir).length}{" "}
             arquivo(s) ·{" "}
             {formatBytes(rows.reduce((s, r) => s + (r.is_dir ? 0 : r.size), 0))}
@@ -576,7 +570,7 @@ function ThSort({
       >
         {label}
         <ArrowUpDown size={11} className={active ? "opacity-100" : "opacity-40"} />
-        {active && <span className="text-[9px]">{asc ? "▲" : "▼"}</span>}
+        {active && <span className="text-xs">{asc ? "▲" : "▼"}</span>}
       </button>
     </th>
   );

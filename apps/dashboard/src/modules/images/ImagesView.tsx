@@ -99,7 +99,7 @@ export function ImagesView() {
                   <div className="text-sm">
                     <code>{ref.image}</code>
                   </div>
-                  <div className="text-[11px] text-muted">
+                  <div className="text-xs text-muted">
                     provider: {ref.provider_id}
                     {baixando && progresso[ref.image] && ` — ${progresso[ref.image]}`}
                   </div>
@@ -139,7 +139,7 @@ export function ImagesView() {
                 <div className="truncate text-sm">
                   <code>{img.tags.join(", ") || img.id.slice(0, 19)}</code>
                 </div>
-                <div className="text-[11px] text-muted">{formatBytes(img.size_bytes)}</div>
+                <div className="text-xs text-muted">{formatBytes(img.size_bytes)}</div>
               </div>
               <Button
                 variant="danger"
