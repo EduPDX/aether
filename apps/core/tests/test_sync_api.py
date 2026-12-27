@@ -207,3 +207,48 @@ def test_client_profile_maps_source_dir_to_client_dir(client, tmp_path):
     dl = client.get(f"/api/v1/public/sync/{pid}/file", params={"path": "mods/Jade.jar"})
     assert dl.status_code == 200
     assert dl.content == b"mod-do-cliente"
+
+
+def test_barra_do_windows_e_extensao_sem_asterisco(client, tmp_path):
+    """Caminho colado do Explorer vira "/" — o launcher recusa "\\" no manifesto."""
+    iid, root = make_synced_instance(client, tmp_path)
+    (root / "aether-client" / "fancy").mkdir(parents=True)
+    (root / "aether-client" / "fancy" / "tela.txt").write_bytes(b"t")
+    regra = {
+        "dir": "aether-client\\fancy",
+        "target": "config\\fancymenu\\customization",
+        "patterns": [".txt"],
+    }
+    base = f"/api/v1/instances/{iid}/sync-profiles"
+    res = client.post(base, json={"name": "P", "rules": {"rules": [regra]}})
+    assert res.status_code == 201, res.text
+    pid = res.json()["id"]
+    assert client.post(f"{base}/{pid}/publish").json()["empty_dirs"] == []
+
+    manifest = client.get(f"/api/v1/public/sync/{pid}").json()["manifest"]
+    assert [f["path"] for f in manifest["files"]] == ["config/fancymenu/customization/tela.txt"]
+    assert manifest["managed"][0]["dir"] == "config/fancymenu/customization"
+    assert manifest["managed"][0]["patterns"] == ["*.txt"]
+
+
+def test_barra_do_windows_nao_abre_saida_da_raiz(client, tmp_path):
+    iid, _ = make_synced_instance(client, tmp_path)
+    for pasta in ("..\\fora", "mods\\..\\..\\x", "\\srv\\x", "C:\\x"):
+        for regra in ({"dir": pasta}, {"dir": "mods", "target": pasta}):
+            res = client.post(
+                f"/api/v1/instances/{iid}/sync-profiles",
+                json={"name": "P", "rules": {"rules": [regra]}},
+            )
+            assert res.status_code == 422, regra
+
+
+def test_publicar_avisa_pasta_que_nao_entregou_nada(client, tmp_path):
+    iid, _ = make_synced_instance(client, tmp_path)
+    regras = [
+        {"dir": "mods", "patterns": ["*.jar"]},
+        {"dir": "nao-existe"},
+        {"dir": "config", "patterns": ["*.png"]},
+    ]
+    base = f"/api/v1/instances/{iid}/sync-profiles"
+    pid = client.post(base, json={"name": "P", "rules": {"rules": regras}}).json()["id"]
+    assert client.post(f"{base}/{pid}/publish").json()["empty_dirs"] == ["nao-existe", "config"]

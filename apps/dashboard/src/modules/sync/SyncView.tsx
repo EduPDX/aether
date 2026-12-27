@@ -40,6 +40,11 @@ function ruleSummary(rules: SyncRules): string {
     .join(" · ");
 }
 
+function emptyDirsWarning(dirs: string[]): string {
+  if (dirs.length === 0) return "";
+  return `Publicado, mas nenhum arquivo foi encontrado em: ${dirs.join(", ")}. Confira o nome da pasta e o tipo de arquivo.`;
+}
+
 export function SyncView({ instance, onInvite }: { instance: Instance; onInvite?: (profileId?: string) => void }) {
   const qc = useQueryClient();
   const dialog = useDialog();
@@ -57,14 +62,17 @@ export function SyncView({ instance, onInvite }: { instance: Instance; onInvite?
 
   const publish = useMutation({
     mutationFn: (pid: string) => api.publishSyncProfile(instance.id, pid),
-    onSuccess: invalidate,
-    onError: (e) => setError(String(e)),
+    onSuccess: (p) => {
+      setError(emptyDirsWarning(p.empty_dirs));
+      invalidate();
+    },
+    onError: (e) => setError(e.message),
   });
 
   const remove = useMutation({
     mutationFn: (pid: string) => api.deleteSyncProfile(instance.id, pid),
     onSuccess: invalidate,
-    onError: (e) => setError(String(e)),
+    onError: (e) => setError(e.message),
   });
 
   async function copyProfileId(profile: SyncProfileOut) {
@@ -84,7 +92,7 @@ export function SyncView({ instance, onInvite }: { instance: Instance; onInvite?
         <span className="text-xs text-muted">
           O que os jogadores devem espelhar desta instância
         </span>
-        {error && <span className="truncate text-xs text-danger">{error}</span>}
+        {error && <span className="text-xs text-danger">{error}</span>}
         <span className="ml-auto flex gap-2">
           {onInvite && <Button onClick={() => onInvite?.()}>Convites do Launcher</Button>}
           <Button variant="primary" onClick={() => setCreateOpen(true)}>
@@ -226,7 +234,7 @@ function CreateProfileDialog({
       setError("");
       onClose();
     },
-    onError: (e) => setError(String(e)),
+    onError: (e) => setError(e.message),
   });
 
   return (
@@ -418,13 +426,16 @@ function EditRulesDialog({
     mutationFn: async () => {
       await api.updateSyncRules(instance.id, profile.id, rules);
       // Republica para os clientes receberem as novas regras (mesmo código).
-      if (profile.published_at) await api.publishSyncProfile(instance.id, profile.id);
+      if (!profile.published_at) return [];
+      return (await api.publishSyncProfile(instance.id, profile.id)).empty_dirs;
     },
-    onSuccess: () => {
+    onSuccess: (emptyDirs) => {
       qc.invalidateQueries({ queryKey: ["sync", instance.id] });
-      onClose();
+      // Com pasta vazia a janela fica aberta, para corrigir o nome ali mesmo.
+      if (emptyDirs.length > 0) setError(emptyDirsWarning(emptyDirs));
+      else onClose();
     },
-    onError: (e) => setError(String(e)),
+    onError: (e) => setError(e.message),
   });
 
   return (

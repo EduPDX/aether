@@ -51,15 +51,20 @@ class SyncRule(BaseModel):
     def relative_directory(cls, value: str | None) -> str | None:
         if value is None:
             return value
-        if (
-            value.startswith("/")
-            or "\\" in value
-            or ":" in value
-            or "\x00" in value
-            or ".." in value.split("/")
-        ):
+        # Quem copia o caminho do Explorer do Windows cola com "\\". O manifesto
+        # sai sempre com "/", que é o que o launcher aceita.
+        value = value.strip().replace("\\", "/")
+        if value.startswith("/") or ":" in value or "\x00" in value or ".." in value.split("/"):
             raise ValueError("a pasta precisa ser relativa e não pode sair da raiz")
         return value
+
+    @field_validator("patterns")
+    @classmethod
+    def extension_as_pattern(cls, value: list[str]) -> list[str]:
+        """``.txt`` sozinho só casaria com um arquivo chamado ".txt"."""
+        return [
+            f"*{p}" if p.startswith(".") and not any(c in p for c in "*?[") else p for p in value
+        ]
 
     @property
     def client_dir(self) -> str:
@@ -83,6 +88,8 @@ class SyncProfile:
     signature: str | None = None
     published_at: datetime | None = None
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+    empty_dirs: list[str] = field(default_factory=list)
+    """Pastas que não entregaram nada na publicação recém-feita (não é gravado)."""
 
     @staticmethod
     def new(instance_id: str, name: str, channel: str, rules: SyncRules) -> "SyncProfile":
@@ -169,7 +176,7 @@ class SyncService:
         if profile.instance_id != instance.id:
             raise NotFoundError("profile does not belong to this instance")
 
-        files = await asyncio.to_thread(self._collect, instance, profile.rules)
+        files, empty_dirs = await asyncio.to_thread(self._collect, instance, profile.rules)
         manifest = {
             "version": MANIFEST_VERSION,
             "instance": {"id": instance.id, "name": instance.name},
@@ -190,6 +197,7 @@ class SyncService:
         profile.signature = self._signer.sign(canonical_manifest_bytes(manifest))
         profile.published_at = datetime.now(UTC)
         await self._repo.save(profile)
+        profile.empty_dirs = empty_dirs
         await self._bus.publish("sync.published", {"profile_id": profile.id, "files": len(files)})
         return profile
 
@@ -209,15 +217,18 @@ class SyncService:
             LaunchContext(root_dir=Path(instance.root_dir), provider_data=instance.provider_data)
         )
 
-    def _collect(self, instance: Instance, rules: SyncRules) -> list[dict]:
+    def _collect(self, instance: Instance, rules: SyncRules) -> tuple[list[dict], list[str]]:
         root = Path(instance.root_dir).resolve()
         seen: dict[str, dict] = {}
+        empty_dirs: list[str] = []
         for rule in rules.rules:
             base = (root / rule.dir).resolve()
             if base != root and root not in base.parents:
                 raise ForbiddenError(f"rule dir escapes the instance root: {rule.dir}")
             if not base.is_dir():
+                empty_dirs.append(rule.dir)
                 continue
+            matched = False
             candidates = base.rglob("*") if rule.recursive else base.glob("*")
             for path in candidates:
                 if not path.is_file():
@@ -227,6 +238,7 @@ class SyncService:
                     continue
                 if not any(fnmatch.fnmatch(name.lower(), p.lower()) for p in rule.patterns):
                     continue
+                matched = True
                 source = path.relative_to(root).as_posix()
                 sub = path.relative_to(base).as_posix()
                 client_dir = rule.client_dir
@@ -242,7 +254,9 @@ class SyncService:
                     "size": path.stat().st_size,
                     "action": rule.action,
                 }
-        return sorted(seen.values(), key=lambda f: f["path"])
+            if not matched:
+                empty_dirs.append(rule.dir)
+        return sorted(seen.values(), key=lambda f: f["path"]), empty_dirs
 
     # ---------------------------------------------------------------- public --
     def public_payload(self, profile: SyncProfile) -> dict:

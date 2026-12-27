@@ -34,6 +34,7 @@ def _out(profile: SyncProfile) -> dict:
         "published_at": profile.published_at,
         "files": len(profile.manifest["files"]) if profile.manifest else None,
         "total_size": profile.manifest["total_size"] if profile.manifest else None,
+        "empty_dirs": profile.empty_dirs,
     }
 
 
