@@ -172,7 +172,7 @@ export function TasksView({ instance }: { instance: Instance }) {
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-medium">{t.description}</div>
-                  <div className="text-[11px] text-muted">
+                  <div className="text-xs text-muted">
                     {quando(t.last_run)}
                     {t.kind === "restart" &&
                       t.warn_minutes > 0 &&
@@ -350,7 +350,7 @@ export function TasksView({ instance }: { instance: Instance }) {
               </div>
 
               {rascunho.kind === "command" && (
-                <p className="mt-2 text-[11px] text-muted">
+                <p className="mt-2 text-xs text-muted">
                   O servidor precisa estar no ar para receber o comando. Comandos que derrubam o
                   servidor (<code>stop</code>) são recusados — para isso existe a tarefa de
                   reinício, que sobe de volta.

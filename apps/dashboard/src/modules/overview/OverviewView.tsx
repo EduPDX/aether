@@ -15,7 +15,13 @@ const STATE_LABEL: Record<string, string> = {
   crashed: "crashou",
 };
 
-export function OverviewView({ instances }: { instances: Instance[] }) {
+export function OverviewView({
+  instances,
+  onOpen,
+}: {
+  instances: Instance[];
+  onOpen: (id: string) => void;
+}) {
   const seriesKind = useSeriesKind();
   const categoryKind = useCategoryKind();
   const palette = chartPalette();
@@ -117,6 +123,37 @@ export function OverviewView({ instances }: { instances: Instance[] }) {
     <div className="h-full overflow-y-auto p-4">
       {/* Ocupa a largura disponível; o teto só evita linhas absurdas em ultrawide. */}
       <div className="mx-auto flex w-full max-w-[1900px] flex-col gap-4">
+        {/* Primeiro o que se veio ver: quem está no ar. Gráfico é detalhe. */}
+        <Panel title="Servidores">
+          <div className="flex flex-col gap-1.5">
+            {(statuses.data ?? instances).map((i) => (
+              <button
+                key={i.id}
+                type="button"
+                onClick={() => onOpen(i.id)}
+                className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-border bg-surface-2 px-3 py-2.5 text-left transition-colors hover:bg-surface-3"
+              >
+                <span className="truncate text-sm font-medium">{i.name}</span>
+                <Badge tone={i.state === "running" ? "green" : i.state === "crashed" ? "red" : "neutral"}>
+                  {STATE_LABEL[i.state] ?? i.state}
+                </Badge>
+                {(() => {
+                  const p = playersById.get(i.id);
+                  return p ? (
+                    <Badge tone="neutral">
+                      {p.online}/{p.max} jogadores
+                    </Badge>
+                  ) : null;
+                })()}
+                {/* No celular o caminho espremia o nome até virar "Ti…". */}
+                <span className="ml-auto hidden truncate font-mono text-xs text-muted md:block">
+                  {i.root_dir}
+                </span>
+              </button>
+            ))}
+          </div>
+        </Panel>
+
         {metrics.data && (
           <>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -227,39 +264,12 @@ export function OverviewView({ instances }: { instances: Instance[] }) {
               composição, e 8 fatias de bytes não se comparam a olho. */}
           <Panel
             title="Maiores mods"
-            aside={<span className="text-[11px] text-muted">top 8</span>}
+            aside={<span className="text-xs text-muted">top 8</span>}
             className="lg:col-span-2 2xl:col-span-1"
           >
             <HBarChart data={biggest} format={formatBytes} />
           </Panel>
         </div>
-
-        <Panel title="Servidores">
-          <div className="flex flex-col gap-1.5">
-            {(statuses.data ?? instances).map((i) => (
-              <div
-                key={i.id}
-                className="flex items-center gap-3 rounded-lg border border-border bg-surface-2 px-3 py-2"
-              >
-                <span className="truncate text-sm font-medium">{i.name}</span>
-                <Badge tone={i.state === "running" ? "green" : i.state === "crashed" ? "red" : "neutral"}>
-                  {STATE_LABEL[i.state] ?? i.state}
-                </Badge>
-                {(() => {
-                  const p = playersById.get(i.id);
-                  return p ? (
-                    <Badge tone="neutral">
-                      {p.online}/{p.max} jogadores
-                    </Badge>
-                  ) : null;
-                })()}
-                <span className="ml-auto truncate font-mono text-[11px] text-muted">
-                  {i.root_dir}
-                </span>
-              </div>
-            ))}
-          </div>
-        </Panel>
       </div>
     </div>
   );

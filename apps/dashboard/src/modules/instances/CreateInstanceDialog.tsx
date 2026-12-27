@@ -156,7 +156,7 @@ export function CreateInstanceDialog({
               <Gamepad2 size={18} className="shrink-0 text-accent" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium">{p.manifest.name}</span>
-                <span className="block text-[11px] text-muted">
+                <span className="block text-xs text-muted">
                   {p.capabilities.container && p.capabilities.launch
                     ? "Container ou processo local"
                     : p.capabilities.container
@@ -186,7 +186,7 @@ export function CreateInstanceDialog({
           </div>
 
           {/* Trilha das etapas: mostra onde se está e quanto falta. */}
-          <ol className="flex items-center gap-1.5 text-[11px]">
+          <ol className="flex items-center gap-1.5 text-xs">
             {passos.map((p, i) => (
               <li key={p} className="flex items-center gap-1.5">
                 <span
@@ -245,7 +245,7 @@ export function CreateInstanceDialog({
                       )}
                       <span>
                         <span className="block text-[13px] font-medium">{label}</span>
-                        <span className="block text-[11px] leading-relaxed text-muted">
+                        <span className="block text-xs leading-relaxed text-muted">
                           {ajuda}
                         </span>
                       </span>
@@ -301,7 +301,7 @@ export function CreateInstanceDialog({
                           </optgroup>
                         )}
                       </Select>
-                      <p className="mt-1 text-[11px] text-muted">
+                      <p className="mt-1 text-xs text-muted">
                         {versoes.isLoading
                           ? "consultando as versões disponíveis…"
                           : opcoesDeVersao.length === 0
@@ -325,7 +325,7 @@ export function CreateInstanceDialog({
                           <FolderSearch size={14} /> Procurar
                         </Button>
                       </div>
-                      <p className="mt-1.5 text-[11px] leading-relaxed text-muted/80">
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted">
                         É a pasta <b>na máquina onde o Aether roda</b> (o servidor), não do seu PC.
                         Aponte para a raiz do servidor
                         {contentType && (
@@ -368,7 +368,7 @@ export function CreateInstanceDialog({
                     <div className="min-w-0 flex-1">
                       <div className="text-[13px]">{f.label}</div>
                       {f.description && (
-                        <div className="text-[11px] text-muted">{f.description}</div>
+                        <div className="text-xs text-muted">{f.description}</div>
                       )}
                     </div>
                     <FieldControl
@@ -414,7 +414,7 @@ export function CreateInstanceDialog({
                   <Linha rotulo="Pasta" valor={rootDir || "—"} />
                 )}
                 {modo === "create" && (
-                  <p className="pt-2 text-[11px] leading-relaxed text-muted/80">
+                  <p className="pt-2 text-xs leading-relaxed text-muted">
                     A configuração é criada a partir do arquivo que a versão escolhida distribui,
                     então nenhuma opção do jogo se perde. O download começa assim que a instância
                     for criada e o progresso aparece no console.

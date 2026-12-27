@@ -49,11 +49,11 @@ export function CatalogView({ onAbrir }: { onAbrir: (gameId: string) => void }) 
               <span className="flex min-w-0 flex-1 flex-col gap-1 p-4">
                 <span className="text-sm font-semibold">{jogo.nome}</span>
                 {jogo.tagline && (
-                  <span className="line-clamp-2 text-[12px] leading-relaxed text-muted">
+                  <span className="line-clamp-2 text-xs leading-relaxed text-muted">
                     {jogo.tagline}
                   </span>
                 )}
-                <span className="mt-2 flex items-center gap-1.5 text-[11px] text-muted">
+                <span className="mt-2 flex items-center gap-1.5 text-xs text-muted">
                   <Server size={12} />
                   {jogo.so_do_servidor.join(" · ") || "servidor dedicado"}
                 </span>

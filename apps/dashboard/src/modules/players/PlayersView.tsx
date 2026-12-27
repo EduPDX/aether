@@ -174,7 +174,7 @@ export function PlayersView({ instance }: { instance: Instance }) {
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm">{entry.name}</div>
                       {entry.detail && (
-                        <div className="truncate text-[11px] text-muted">{entry.detail}</div>
+                        <div className="truncate text-xs text-muted">{entry.detail}</div>
                       )}
                     </div>
                     <span className="flex shrink-0 gap-1">

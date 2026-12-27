@@ -70,11 +70,11 @@ export function UsersView() {
                 <div className="truncate text-sm font-medium">
                   {u.label || u.username}
                   {u.display_name && (
-                    <span className="ml-1.5 text-[11px] text-muted">@{u.username}</span>
+                    <span className="ml-1.5 text-xs text-muted">@{u.username}</span>
                   )}
-                  {u.id === me?.id && <span className="ml-2 text-[11px] text-muted">(você)</span>}
+                  {u.id === me?.id && <span className="ml-2 text-xs text-muted">(você)</span>}
                 </div>
-                <div className="truncate text-[11px] text-muted">
+                <div className="truncate text-xs text-muted">
                   {ROLE_DESC[u.role] ?? u.role}
                   {u.email && ` · ${u.email}`}
                 </div>
@@ -187,7 +187,7 @@ function CreateUserDialog({ open, onClose }: { open: boolean; onClose: () => voi
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <p className="mt-1 text-[11px] text-muted">
+          <p className="mt-1 text-xs text-muted">
             Apenas contato — o Aether não envia e-mail nem recupera senha por ele.
           </p>
         </div>
@@ -315,13 +315,13 @@ export function ProfileContent() {
         </div>
         {user?.email && (
           <div className="text-sm text-muted">
-            <div className="text-[11px] font-semibold tracking-wider uppercase">E-mail</div>
+            <div className="text-xs font-semibold tracking-wider uppercase">E-mail</div>
             <div className="mt-1">{user.email}</div>
           </div>
         )}
         <div className="ml-auto flex gap-8 text-sm">
           <div>
-            <div className="text-[11px] font-semibold tracking-wider text-muted uppercase">
+            <div className="text-xs font-semibold tracking-wider text-muted uppercase">
               Permissões
             </div>
             <div className="mt-1 text-2xl font-bold tabular-nums">
@@ -330,7 +330,7 @@ export function ProfileContent() {
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-semibold tracking-wider text-muted uppercase">
+            <div className="text-xs font-semibold tracking-wider text-muted uppercase">
               Sessão
             </div>
             <div className="mt-1 text-2xl font-bold text-accent">ativa</div>
@@ -352,7 +352,7 @@ export function ProfileContent() {
                 <li
                   key={c.perm}
                   className={`flex items-start gap-2.5 rounded-md px-2 py-1.5 ${
-                    ok ? "bg-surface-2 text-text" : "text-muted/70"
+                    ok ? "bg-surface-2 text-text" : "text-muted"
                   }`}
                 >
                   {ok ? (

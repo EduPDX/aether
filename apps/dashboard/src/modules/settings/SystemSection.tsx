@@ -107,7 +107,7 @@ export function SystemSection() {
                     <Badge tone="green">atualizado</Badge>
                   )}
                 </div>
-                <p className="mt-1 truncate text-[12px] text-muted" title={s.assunto}>
+                <p className="mt-1 truncate text-xs text-muted" title={s.assunto}>
                   {s.assunto}
                 </p>
               </div>
@@ -141,7 +141,7 @@ export function SystemSection() {
                     Atualizar sobrescreveria este trabalho, então a ação está bloqueada.
                     Resolva no servidor antes de continuar.
                   </p>
-                  <ul className="mt-2 space-y-0.5 font-mono text-[11px] text-muted">
+                  <ul className="mt-2 space-y-0.5 font-mono text-xs text-muted">
                     {s.alteracoes_locais.slice(0, 10).map((arquivo) => (
                       <li key={arquivo}>{arquivo}</li>
                     ))}
@@ -157,7 +157,7 @@ export function SystemSection() {
 
       {(linhas.length > 0 || rodando) && (
         <Panel title={etapa || "Progresso"} icon={<CheckCircle2 size={15} />} bodyClassName="p-0">
-          <div className="max-h-72 overflow-y-auto bg-surface-2 p-3 font-mono text-[11px] leading-relaxed">
+          <div className="max-h-72 overflow-y-auto bg-surface-2 p-3 font-mono text-xs leading-relaxed">
             {linhas.map((linha, i) => (
               <div key={i} className={linha.startsWith("—") ? "text-accent" : "text-muted"}>
                 {linha}

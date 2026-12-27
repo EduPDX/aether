@@ -54,7 +54,7 @@ export function ProfileFormCard() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <span className="mt-1 block text-[11px] text-muted">
+          <span className="mt-1 block text-xs text-muted">
             Serve só como contato. O Aether não envia e-mail, então não recupera senha por aqui.
           </span>
         </label>
@@ -129,7 +129,7 @@ export function PasswordCard() {
             onChange={(e) => setNova(e.target.value)}
           />
           {curta && (
-            <span className="mt-1 block text-[11px] text-warn">
+            <span className="mt-1 block text-xs text-warn">
               Faltam {8 - nova.length} caractere(s).
             </span>
           )}
@@ -144,7 +144,7 @@ export function PasswordCard() {
             onChange={(e) => setConfirma(e.target.value)}
           />
           {diferem && (
-            <span className="mt-1 block text-[11px] text-danger">As senhas não conferem.</span>
+            <span className="mt-1 block text-xs text-danger">As senhas não conferem.</span>
           )}
         </label>
 
@@ -154,7 +154,7 @@ export function PasswordCard() {
         <Button variant="primary" type="submit" disabled={!pronto || trocar.isPending}>
           <KeyRound size={14} /> Trocar senha
         </Button>
-        <p className="text-[11px] text-muted">
+        <p className="text-xs text-muted">
           Ao trocar, qualquer sessão aberta em outro navegador para de valer.
         </p>
       </form>

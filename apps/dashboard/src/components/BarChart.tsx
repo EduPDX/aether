@@ -54,7 +54,7 @@ export function HBarChart({
               }}
             />
           </span>
-          <span className="text-right font-mono text-[11px] tabular-nums text-text">
+          <span className="text-right font-mono text-xs tabular-nums text-text">
             {format(d.value)}
           </span>
         </div>
@@ -87,7 +87,7 @@ export function Legend({ items }: { items: { label: string; color: string }[] })
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       {items.map((it, i) => (
-        <span key={`${it.label}-${i}`} className="flex items-center gap-1.5 text-[11px] text-muted">
+        <span key={`${it.label}-${i}`} className="flex items-center gap-1.5 text-xs text-muted">
           <span
             className="inline-block h-2.5 w-2.5 rounded-sm"
             style={{ background: it.color }}
@@ -117,7 +117,7 @@ export function Gauge({
   return (
     <div className="rounded-xl border border-border bg-surface p-4">
       <div className="flex items-baseline justify-between">
-        <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">
+        <span className="text-xs font-semibold tracking-wider text-muted uppercase">
           {label}
         </span>
         <span className="font-mono text-lg font-bold tabular-nums">{pct.toFixed(0)}%</span>
@@ -128,7 +128,7 @@ export function Gauge({
           style={{ width: `${pct}%`, background: color, borderRadius: "0 4px 4px 0" }}
         />
       </div>
-      <div className="mt-1.5 text-[11px] text-muted">{detail}</div>
+      <div className="mt-1.5 text-xs text-muted">{detail}</div>
     </div>
   );
 }
@@ -207,7 +207,7 @@ export function TimeSeries({
     <div>
       <div className="mb-1 flex items-baseline gap-2">
         <span className="font-mono text-xl font-bold tabular-nums">{format(last)}</span>
-        <span className="text-[11px] text-muted">agora · pico {format(max)}</span>
+        <span className="text-xs text-muted">agora · pico {format(max)}</span>
       </div>
       <svg
         viewBox={`0 0 ${w} ${height}`}
@@ -333,7 +333,7 @@ export function Donut({
         {data.map((d, i) => (
           <span
             key={`${d.label}-${i}`}
-            className="flex items-center gap-2 text-[11px]"
+            className="flex items-center gap-2 text-xs"
             onMouseEnter={() => setHover(i)}
             onMouseLeave={() => setHover(null)}
           >

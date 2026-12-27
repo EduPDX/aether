@@ -174,7 +174,7 @@ export function RawConfigEditor({
       </div>
 
       {/* O aviso fica sempre à vista: quem edita aqui pode derrubar o servidor. */}
-      <div className="flex items-start gap-2 border-b border-border bg-warn/10 px-4 py-2 text-[12px] text-muted">
+      <div className="flex items-start gap-2 border-b border-border bg-warn/10 px-4 py-2 text-xs text-muted">
         <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warn" />
         <span>
           Modo avançado: você edita o arquivo inteiro, inclusive opções que o painel não conhece.
@@ -185,7 +185,7 @@ export function RawConfigEditor({
 
       {problema && (
         <button
-          className="flex cursor-pointer items-center gap-2 border-b border-danger/40 bg-danger/10 px-4 py-2 text-left text-[12px] text-danger"
+          className="flex cursor-pointer items-center gap-2 border-b border-danger/40 bg-danger/10 px-4 py-2 text-left text-xs text-danger"
           onClick={irParaOErro}
         >
           <AlertTriangle size={14} className="shrink-0" />
@@ -195,7 +195,7 @@ export function RawConfigEditor({
         </button>
       )}
       {validar.data?.valid && !problema && (
-        <div className="border-b border-border px-4 py-2 text-[12px] text-accent">
+        <div className="border-b border-border px-4 py-2 text-xs text-accent">
           XML válido.
         </div>
       )}

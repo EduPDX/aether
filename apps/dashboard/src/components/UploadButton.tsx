@@ -71,7 +71,7 @@ export function UploadButton({
       <Button variant="default" disabled={busy} onClick={() => inputRef.current?.click()}>
         <Upload size={14} /> {busy ? "Enviando…" : label}
       </Button>
-      {status && <span className="text-[11px] text-muted">{status}</span>}
+      {status && <span className="text-xs text-muted">{status}</span>}
     </span>
   );
 }

@@ -23,7 +23,7 @@ def catalog_entry() -> GameCatalogEntry:
         descricao=(
             "Servidor dedicado do Minecraft Java Edition. O painel suporta o servidor "
             "puro (Vanilla) e os carregadores de mods e plugins mais usados — Forge, "
-            "Fabric e Paper —, com catálogo de mods do Modrinth integrado."
+            "NeoForge, Fabric e Paper —, com catálogo de mods do Modrinth integrado."
         ),
         genero=["Sandbox", "Sobrevivência", "Construção"],
         desenvolvedora="Mojang Studios",

@@ -6,7 +6,7 @@ import { formatBytes } from "../../lib/api";
 function Linha({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3 border-b border-border py-1.5 last:border-0">
-      <span className="w-28 shrink-0 text-[11px] text-muted">{rotulo}</span>
+      <span className="w-28 shrink-0 text-xs text-muted">{rotulo}</span>
       <span className="min-w-0 flex-1 text-xs break-words">{children}</span>
     </div>
   );
@@ -99,7 +99,7 @@ export function ModDetails({
             {opcionais.map((d) => (
               <span
                 key={d.content_id}
-                className="rounded px-1.5 py-0.5 text-[11px] text-muted/70 ring-1 ring-border"
+                className="rounded px-1.5 py-0.5 text-xs text-muted ring-1 ring-border"
                 title="Opcional"
               >
                 {d.content_id}

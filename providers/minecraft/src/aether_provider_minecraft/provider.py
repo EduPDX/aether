@@ -22,9 +22,9 @@ from aether_sdk import (
 
 from aether_provider_minecraft.catalog import catalog_entry
 from aether_provider_minecraft.content.jar_analyzer import JarModAnalyzer
-from aether_provider_minecraft.server.bluemap import map_plan
 from aether_provider_minecraft.content.modrinth import ModrinthSource
 from aether_provider_minecraft.server.backup import backup_spec, quiesce_plan
+from aether_provider_minecraft.server.bluemap import map_plan
 from aether_provider_minecraft.server.console import MinecraftConsoleCodec
 from aether_provider_minecraft.server.container import (
     PROVISION_SCHEMA,

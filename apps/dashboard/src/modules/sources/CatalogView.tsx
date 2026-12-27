@@ -312,7 +312,7 @@ export function CatalogView({ instance }: { instance: Instance }) {
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {(filtros.data?.loaders ?? []).length > 0 && (
               <>
-                <span className="mr-1 text-[11px] text-muted">Loader:</span>
+                <span className="mr-1 text-xs text-muted">Loader:</span>
                 {(filtros.data?.loaders ?? []).map((l) => (
                   <button
                     key={l.id}
@@ -320,7 +320,7 @@ export function CatalogView({ instance }: { instance: Instance }) {
                       setPagina(0);
                       setLoaderFiltro(loaderFiltro === l.id ? "" : l.id);
                     }}
-                    className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
+                    className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs transition-colors ${
                       loaderFiltro === l.id
                         ? "border-accent bg-accent/15 text-accent"
                         : "border-border text-muted hover:border-muted hover:text-text"
@@ -336,7 +336,7 @@ export function CatalogView({ instance }: { instance: Instance }) {
               <button
                 key={c.id}
                 onClick={() => alternarCategoria(c.id)}
-                className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
+                className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs transition-colors ${
                   categorias.includes(c.id)
                     ? "border-accent bg-accent/15 text-accent"
                     : "border-border text-muted hover:border-muted hover:text-text"
@@ -397,7 +397,7 @@ export function CatalogView({ instance }: { instance: Instance }) {
                         href={item.page_url}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="flex items-center gap-1 text-[11px] text-muted hover:text-text"
+                        className="flex items-center gap-1 text-xs text-muted hover:text-text"
                       >
                         <ExternalLink size={11} /> ver no site
                       </a>
@@ -463,7 +463,7 @@ export function CatalogView({ instance }: { instance: Instance }) {
               >
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-medium">{u.file}</div>
-                  <div className="text-[11px] text-muted">
+                  <div className="text-xs text-muted">
                     v{u.current_version} → <b className="text-accent">v{u.latest_version}</b>
                     {u.released_at &&
                       ` · publicada em ${new Date(u.released_at).toLocaleDateString("pt-BR")}`}

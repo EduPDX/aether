@@ -15,12 +15,12 @@ from aether_core.application.files import FilesService
 from aether_core.application.icons import ServerIconService
 from aether_core.application.instances import InstanceService
 from aether_core.application.players import PlayerService
-from aether_core.application.worldmap import MapService
 from aether_core.application.power import PowerService
 from aether_core.application.sources import SourceService
 from aether_core.application.sync import SyncService
 from aether_core.application.tasks import TaskService
 from aether_core.application.trash import TrashService
+from aether_core.application.worldmap import MapService
 from aether_core.domain.errors import AuthenticationError, ForbiddenError
 from aether_core.domain.users import User
 from aether_core.infrastructure import security

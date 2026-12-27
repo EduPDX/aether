@@ -164,7 +164,7 @@ export function ConfigView({ instance }: { instance: Instance }) {
             <div className="min-w-0">
               <div className="text-sm font-semibold">
                 {a.level === "error" ? "Isto vai dar problema" : "Atenção"}
-                <code className="ml-2 text-[11px] font-normal text-muted">{a.key}</code>
+                <code className="ml-2 text-xs font-normal text-muted">{a.key}</code>
               </div>
               <p className="mt-0.5 text-sm text-muted">{a.message}</p>
             </div>
@@ -202,7 +202,7 @@ export function ConfigView({ instance }: { instance: Instance }) {
                         {f.label}
                         {f.advanced && <Badge tone="neutral">avançado</Badge>}
                       </div>
-                      <div className="text-[11px] text-muted">
+                      <div className="text-xs text-muted">
                         <code>{f.key}</code>
                         {f.description && ` — ${f.description}`}
                       </div>

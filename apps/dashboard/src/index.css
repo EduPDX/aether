@@ -38,3 +38,9 @@ body {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Quem navega por teclado precisa ver onde está; com o mouse não aparece. */
+:where(button, a, [role="switch"], [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
