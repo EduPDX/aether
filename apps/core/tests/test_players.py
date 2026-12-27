@@ -143,6 +143,30 @@ def test_adicionar_duas_vezes_nao_duplica(tmp_path):
     assert nomes.count("Fulano") == 1
 
 
+def test_offline_ignora_uuid_da_mojang_no_usercache(tmp_path):
+    """O jogador aparecia na whitelist e mesmo assim era recusado.
+
+    O servidor guarda no usercache o UUID da conta Mojang ao resolver um nome
+    pelo console, mas no modo offline o cliente entra com o calculado.
+    """
+    root = montar(tmp_path)
+    mojang = "89a66abf-0000-4000-8000-000000000000"
+    (root / "usercache.json").write_text(json.dumps([{"name": "Fulano", "uuid": mojang}]))
+    MinecraftProvider().apply_player_action(root, PlayerAction.ALLOW_ADD, "Fulano")
+
+    entradas = {e["name"]: e["uuid"] for e in ler(root, "whitelist.json")}
+    assert entradas["Fulano"] == offline_uuid("Fulano")
+
+
+def test_adicionar_de_novo_conserta_uuid_errado(tmp_path):
+    root = montar(tmp_path)
+    (root / "whitelist.json").write_text(
+        json.dumps([{"name": "Fulano", "uuid": "89a66abf-0000-4000-8000-000000000000"}])
+    )
+    MinecraftProvider().apply_player_action(root, PlayerAction.ALLOW_ADD, "Fulano")
+    assert ler(root, "whitelist.json") == [{"name": "Fulano", "uuid": offline_uuid("Fulano")}]
+
+
 def test_banir_tira_da_whitelist(tmp_path):
     """Ficar banido e liberado ao mesmo tempo é contraditório — o próprio
     servidor remove da whitelist ao banir."""

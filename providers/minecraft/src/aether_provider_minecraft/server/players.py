@@ -197,30 +197,37 @@ def apply_player_action(root: Path, action: PlayerAction, name: str, reason: str
 
 
 def _uuid_de(root: Path, name: str) -> str:
-    """UUID do jogador: do cache do servidor, senão calculado.
+    """UUID com que o jogador entra: calculado no modo offline, senão do cache.
 
-    O usercache tem o UUID verdadeiro de quem já entrou — inclusive em
-    `online-mode=true`, onde calcular não funcionaria.
+    No modo offline o usercache não serve: o servidor guarda nele o UUID da
+    conta Mojang quando resolve um nome pelo console, e o jogador, que entra com
+    o calculado, ficava na whitelist sem conseguir entrar.
     """
+    if _propriedade(root, "online-mode", "true").lower() != "true":
+        return offline_uuid(name)
+
     for e in _ler(root, "usercache.json"):
         if e.get("name", "").lower() == name.lower():
             return e.get("uuid", "")
 
-    if _propriedade(root, "online-mode", "true").lower() == "true":
-        raise ValueError(
-            f"{name} nunca entrou neste servidor e o modo online está ligado, "
-            "então o UUID precisa vir da Mojang. Inicie o servidor e refaça — "
-            "assim ele resolve o nome sozinho."
-        )
-    return offline_uuid(name)
+    raise ValueError(
+        f"{name} nunca entrou neste servidor e o modo online está ligado, "
+        "então o UUID precisa vir da Mojang. Inicie o servidor e refaça — "
+        "assim ele resolve o nome sozinho."
+    )
 
 
 def _adicionar(root: Path, arquivo: str, entrada: dict) -> None:
     dados = _ler(root, arquivo)
     nome = entrada["name"].lower()
-    if any(e.get("name", "").lower() == nome for e in dados):
+    existente = next((e for e in dados if e.get("name", "").lower() == nome), None)
+    if existente is None:
+        dados.append(entrada)
+    elif existente["name"] == entrada["name"] and existente.get("uuid") != entrada["uuid"]:
+        # Adicionar de novo conserta uma entrada que ficou com o UUID errado.
+        existente["uuid"] = entrada["uuid"]
+    else:
         return  # já está lá; repetir criaria entrada duplicada
-    dados.append(entrada)
     _gravar(root, arquivo, dados)
 
 
