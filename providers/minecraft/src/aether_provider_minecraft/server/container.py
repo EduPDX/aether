@@ -31,9 +31,12 @@ PROVISION_SCHEMA = ConfigSchema(
             key="type",
             label="Tipo de servidor",
             type=ConfigFieldType.ENUM,
-            options=["VANILLA", "FORGE", "FABRIC", "PAPER"],
+            options=["VANILLA", "FORGE", "NEOFORGE", "FABRIC", "PAPER"],
             default="VANILLA",
-            description="Loader que o servidor usa; define como mods/plugins são carregados.",
+            description=(
+                "Loader que o servidor usa; define como mods/plugins são carregados. "
+                "Forge e NeoForge não são intercambiáveis: escolha o que o modpack pede."
+            ),
         ),
         ConfigField(
             key="version",
