@@ -229,6 +229,18 @@ async function refreshAccess(): Promise<boolean> {
   return true;
 }
 
+/** O FastAPI manda texto nos erros nossos e uma lista nos de validação (422). */
+function errorText(detail: unknown, fallback: string): string {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    const msgs = detail
+      .map((d) => String(d?.msg ?? "").replace(/^Value error, /, ""))
+      .filter(Boolean);
+    if (msgs.length) return [...new Set(msgs)].join("; ");
+  }
+  return fallback;
+}
+
 /** Upload multipart: o navegador define o Content-Type com o boundary. */
 async function upload<T>(
   path: string,
@@ -249,7 +261,7 @@ async function upload<T>(
   if (!res.ok) {
     let detail = res.statusText;
     try {
-      detail = (await res.json()).detail ?? detail;
+      detail = errorText((await res.json()).detail, detail);
     } catch {
       /* not json */
     }
@@ -274,7 +286,7 @@ async function request<T>(path: string, init?: RequestInit, retried = false): Pr
     let detail = res.statusText;
     try {
       const body = await res.json();
-      detail = body.detail ?? detail;
+      detail = errorText(body.detail, detail);
     } catch {
       /* not json */
     }
@@ -727,6 +739,8 @@ export interface SyncProfileOut {
   published_at: string | null;
   files: number | null;
   total_size: number | null;
+  /** Pastas sem nenhum arquivo; só vem preenchido na resposta de publicar. */
+  empty_dirs: string[];
 }
 
 export interface FileEntry {
